@@ -1,58 +1,39 @@
-# Personel İzin Yönetim Sistemi (Python / PyQt5 / SQLite)
-
 ## Kurulum ve çalıştırma
-Python 3.xx.x veya üstü gerekir. Proje klasöründe:
+Python 3 gerekir (Windows'ta Python 3.14.4 ile çalıştırıldı).
 
-    pip install -r requirements.txt
-    python main.py
+1. Sağ üstteki **Code > Download ZIP** ile projeyi indirip klasöre çıkarın.
+2. `main.py` dosyasının olduğu klasörde adres çubuğuna `cmd` yazıp Enter'a basın.
+3. Kütüphaneleri kurun (yalnızca ilk seferde):
 
-Testler: `python -m unittest -v`
+```
+py -m pip install -r requirements.txt
+```
 
-## Örnek hesaplar (8 haneli şifre: 20262027)
-| Sicil | Ad Soyad | Rol |
-|---|---|---|
-| 1001 | Zeynep Demir | Personel |
-| 1002 | Ahmet Kaya | Personel |
-| 1003 | Ayşe Yılmaz | Yönetici (Bilgi İşlem) |
-| 1004 | Elif Şahin | İK |
-| 1005 | Mehmet Çelik | Personel, **kayıtlı değil** |
+4. Uygulamayı çalıştırın:
 
-Kayıt olmayı denemek için: "Kayıt Ol" > sicil 1005, e-posta mehmet@ornek.com, kendi 8 haneli şifreniz.
+```
+py main.py
+```
+## Uygulamayı kullanmak için gereken bilgiler
 
-## Ekranlar
-1. Giriş / Kayıt  2. Ana Panel (grafikli)  3. Personel Yönetimi (İK)
-4. İzin Talebi  5. İzin Onayları (Yönetici, İK)  6. Raporlar ve Takvim
+Uygulamada 5 örnek çalışan hazır gelir. Giriş için **sicil no** ve **8 haneli şifre** kullanılır.
 
-## Kurallar
-- Yıllık hak: 1-5 yıl (5 dahil) 14, 5-15 yıl 20, 15 yıl ve üzeri 26 gün. Kıdem takvim yılına göre hesaplanır.
-- Hafta sonu ve resmi tatiller sayılmaz. Arife yarım günleri hesaba katılmaz.
-- Dini bayramlar 2026-2027 için tanımlıdır; sonraki yılları İK, Raporlar ekranından ekler.
-- Kimse kendi iznini onaylayamaz. 3 hatalı girişte hesap 30 saniye kilitlenir.
+| Sicil No | Ad Soyad | Departman | Rol | Şifre |
+|---|---|---|---|---|
+| 1001 | Zeynep Demir | Bilgi İşlem | Personel | 20262027 |
+| 1002 | Ahmet Kaya | Bilgi İşlem | Personel | 20262027 |
+| 1003 | Ayşe Yılmaz | Bilgi İşlem | Yönetici | 20262027 |
+| 1004 | Elif Şahin | İnsan Kaynakları | İK | 20262027 |
+| 1005 | Mehmet Çelik | Muhasebe | Personel | Yok (önce kayıt olunmalı) |
 
-## Qt Designer
-Tüm arayüzler `ui/` klasöründedir ve Qt Designer ile açılıp düzenlenebilir. Kod bunları `uic.loadUi` ile
-çalışma anında yükler; ayrıca dönüştürme (pyuic5) gerekmez.
+### Mehmet Çelik ile kayıt olma
+1. Giriş ekranında **Kayıt Ol**'a tıklayın.
+2. Sicil No: `1005`, E-posta: `mehmet@ornek.com`
+3. Kendi 8 haneli şifrenizi iki kez yazın (`11111111` veya `12345678` gibi kolay şifreler kabul edilmez).
 
-| Dosya | İçerik | Python sınıfı |
-|---|---|---|
-| giris.ui | Ekran 1: Giriş / Kayıt | GirisPenceresi |
-| ana_panel.ui | Ekran 2: Ana Panel | AnaPanel |
-| personel.ui | Ekran 3: Personel Yönetimi | PersonelEkrani |
-| izin_talep.ui | Ekran 4: İzin Talebi | IzinTalepEkrani |
-| izin_onay.ui | Ekran 5: İzin Onayı | IzinOnayEkrani |
-| rapor.ui | Ekran 6: Rapor ve Takvim | RaporEkrani |
-| ana_pencere.ui | Ana pencere ve yan menü | AnaPencere |
-| sifre_degistir.ui | Şifre değiştirme penceresi | SifreDegistir |
+### Roller neleri görebilir?
+- **Personel:** Ana panel, izin talebi, kendi raporları ve takvimi
+- **Yönetici:** Bunlara ek olarak izin onayları (kendi birimi)
+- **İK:** Tüm ekranlar ve tüm çalışanlar, personel yönetimi
 
-Notlar:
-- Grafik alanları `QWidget` bileşeninin `Grafik` sınıfına yükseltilmesiyle (promote, başlık dosyası
-  `arayuz_ortak`) yapılmıştır; Designer'da boş alan görünür.
-- Açılır listelerin içeriği, tablo satırları ve düğme bağlantıları kodda doldurulur.
-- Designer'da bir bileşenin `objectName` değerini değiştirirseniz koddaki adı da değiştirmelisiniz.
-
-## Dosyalar
-- `main.py` ana pencere, `giris.py` ve `ekranlar.py` ekranlar, `arayuz_ortak.py` görünüm
-- `modeller.py` sınıflar, `mantik.py` iş kuralları, `veritabani.py` SQLite, `rapor.py` dışa aktarma
-- `ornek_veri.py` 5 örnek çalışan (hepsi uydurma veridir)
-
-Veriler `piys.db` dosyasında saklanır; silerseniz örnek veriler yeniden oluşturulur.
+> Tüm kişiler ve veriler uydurmadır, yalnızca deneme amaçlıdır.
