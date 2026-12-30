@@ -1,7 +1,7 @@
 # Personel İzin Yönetim Sistemi (Python / PyQt5 / SQLite)
 
 ## Kurulum ve çalıştırma
-Python 3.9 veya üstü gerekir. Proje klasöründe:
+Python 3.xx.x veya üstü gerekir. Proje klasöründe:
 
     pip install -r requirements.txt
     python main.py
