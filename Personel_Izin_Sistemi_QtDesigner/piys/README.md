@@ -1,5 +1,5 @@
 ## Kurulum ve çalıştırma
-Python 3 gerekir (Windows'ta Python 3.14.4 ile çalıştırıldı).
+Python 3.xx.x gerekir (Windows'ta Python 3.14.4 ile çalıştırıldı).
 
 1. Sağ üstteki **Code > Download ZIP** ile projeyi indirip klasöre çıkarın.
 2. `main.py` dosyasının olduğu klasörde adres çubuğuna `cmd` yazıp Enter'a basın.
