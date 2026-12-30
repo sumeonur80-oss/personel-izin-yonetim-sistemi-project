@@ -2,7 +2,7 @@
 Python 3.xx.x gerekir (Windows'ta Python 3.14.4 ile çalıştırıldı).
 
 1. Sağ üstteki **Code > Download ZIP** ile projeyi indirip klasöre çıkarın.
-2. `main.py` dosyasının olduğu klasörde adres çubuğuna `cmd` yazıp Enter'a basın.
+2. 2. `Personel_Izin_Sistemi_QtDesigner/piys` klasörüne girin, adres çubuğuna `cmd` yazıp Enter'a basın.
 3. Kütüphaneleri kurun (yalnızca ilk seferde):
 
 ```
