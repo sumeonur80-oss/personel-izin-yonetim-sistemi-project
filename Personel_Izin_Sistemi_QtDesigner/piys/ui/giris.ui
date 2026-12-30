@@ -1,0 +1,633 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>girisZemin</class>
+ <widget class="QWidget" name="girisZemin">
+  <property name="styleSheet">
+   <string>
+QWidget { font-family: 'Segoe UI', 'DejaVu Sans'; font-size: 13px; color: #1f2937; }
+QMainWindow, QScrollArea, QWidget[tur="sayfa"] { background: #f3f5f9; }
+QDialog { background: white; }
+#yanMenu { background: #0b2a5b; } #yanMenu QLabel { color: white; }
+#yanMenu QPushButton { background: transparent; color: #cbd5e1; border: none; text-align: left;
+  padding: 11px 14px; border-radius: 8px; }
+#yanMenu QPushButton:checked { background: #2563eb; color: white; font-weight: bold; }
+#yanMenu QPushButton:hover:!checked { background: #173d7a; }
+QFrame[tur="kart"] { background: white; border: 1px solid #e5e7eb; border-radius: 12px; }
+QLabel[tur="baslik"] { font-size: 20px; font-weight: bold; } QLabel[tur="altBaslik"] { font-weight: bold; font-size: 14px; }
+QLabel[tur="soluk"] { color: #6b7280; } QLabel[tur="deger"] { font-size: 28px; font-weight: bold; color: #1d4ed8; }
+#girisZemin { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #0b2a5b, stop:1 #2563eb); }
+#girisKart { background: white; border-radius: 18px; }
+QLineEdit, QTextEdit { background: white; border: 1px solid #cbd5e1;
+  border-radius: 7px; padding: 6px 8px; }
+QLineEdit:focus, QTextEdit:focus { border: 1px solid #2563eb; }
+QPushButton { background: #eef2f7; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 14px; }
+QComboBox, QDateEdit, QSpinBox { min-height: 28px; }
+QPushButton[tur="ana"] { background: #2563eb; color: white; border: none; font-weight: bold; }
+QPushButton[tur="tehlike"] { background: #dc2626; color: white; border: none; font-weight: bold; }
+QPushButton[tur="tus"] { font-size: 17px; min-height: 24px; }
+QPushButton[tur="baglanti"] { background: transparent; border: none; color: #2563eb; }
+QPushButton:disabled, QPushButton[tur="ana"]:disabled { background: #e5e7eb; color: #9ca3af; }
+QTableWidget { background: white; border: 1px solid #e5e7eb; gridline-color: #eef0f4;
+  selection-background-color: #dbeafe; selection-color: #111827; }
+QHeaderView::section { background: #f1f5f9; border: none; padding: 7px; font-weight: bold; }
+</string>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="yerlesim10">
+   <item>
+    <spacer name="ust">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeType">
+      <enum>QSizePolicy::Expanding</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>0</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="yerlesim9">
+     <item>
+      <spacer name="sol">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Expanding</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>0</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QFrame" name="girisKart">
+       <property name="minimumSize">
+        <size>
+         <width>380</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>380</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="yerlesim8">
+        <property name="leftMargin">
+         <number>30</number>
+        </property>
+        <property name="topMargin">
+         <number>24</number>
+        </property>
+        <property name="rightMargin">
+         <number>30</number>
+        </property>
+        <property name="bottomMargin">
+         <number>24</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblUygulama">
+          <property name="tur" stdset="0">
+           <string>altBaslik</string>
+          </property>
+          <property name="textFormat">
+           <enum>Qt::PlainText</enum>
+          </property>
+          <property name="text">
+           <string>Personel İzin Yönetim Sistemi</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QStackedWidget" name="sayfalar">
+          <widget class="QWidget" name="sayfaGiris">
+           <layout class="QVBoxLayout" name="yerlesim6">
+            <item>
+             <widget class="QLabel" name="lbl1">
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="text">
+               <string>Sicil No</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="sicil">
+              <property name="placeholderText">
+               <string>Örn. 1004</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl2">
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="text">
+               <string>8 Haneli Şifre</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="sifre">
+              <property name="placeholderText">
+               <string>••••••••</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QCheckBox" name="goster">
+              <property name="text">
+               <string>Şifreyi göster</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QGridLayout" name="yerlesim5">
+              <item row="0" column="0">
+               <widget class="QPushButton" name="tus1">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>1</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QPushButton" name="tus2">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>2</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QPushButton" name="tus3">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>3</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QPushButton" name="tus4">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>4</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QPushButton" name="tus5">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>5</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QPushButton" name="tus6">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>6</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QPushButton" name="tus7">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>7</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QPushButton" name="tus8">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>8</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="2">
+               <widget class="QPushButton" name="tus9">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>9</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QPushButton" name="tusTemizle">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>Temizle</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QPushButton" name="tus0">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>0</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="2">
+               <widget class="QPushButton" name="tusSil">
+                <property name="tur" stdset="0">
+                 <string>tus</string>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="text">
+                 <string>Sil</string>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::NoFocus</enum>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnGiris">
+              <property name="tur" stdset="0">
+               <string>ana</string>
+              </property>
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="text">
+               <string>Giriş Yap</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnKayitSayfasi">
+              <property name="tur" stdset="0">
+               <string>baglanti</string>
+              </property>
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="text">
+               <string>İlk kez mi giriyorsunuz? Kayıt Ol</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="girisBosluk">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Expanding</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>0</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="sayfaKayit">
+           <layout class="QVBoxLayout" name="yerlesim7">
+            <item>
+             <widget class="QLabel" name="lbl3">
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="text">
+               <string>Sicil No</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="k_sicil">
+              <property name="placeholderText">
+               <string>İK'nın verdiği sicil no</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl4">
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="text">
+               <string>E-posta</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="k_eposta">
+              <property name="placeholderText">
+               <string>Kurum e-postanız</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl5">
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="text">
+               <string>Yeni Şifre</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="k_sifre">
+              <property name="placeholderText">
+               <string>8 rakam</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl6">
+              <property name="textFormat">
+               <enum>Qt::PlainText</enum>
+              </property>
+              <property name="text">
+               <string>Yeni Şifre Tekrar</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="k_tekrar">
+              <property name="placeholderText">
+               <string>8 rakam (tekrar)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnKaydet">
+              <property name="tur" stdset="0">
+               <string>ana</string>
+              </property>
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="text">
+               <string>Kaydı Tamamla</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnGeri">
+              <property name="tur" stdset="0">
+               <string>baglanti</string>
+              </property>
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="text">
+               <string>← Girişe dön</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="kayitBosluk">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Expanding</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>0</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="mesaj">
+          <property name="textFormat">
+           <enum>Qt::PlainText</enum>
+          </property>
+          <property name="text">
+           <string />
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <spacer name="sag">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Expanding</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>0</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="alt">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeType">
+      <enum>QSizePolicy::Expanding</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>0</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>
